@@ -53,5 +53,4 @@ export default function useAuth() {
     signOut,
   };
 
-  return;
 }

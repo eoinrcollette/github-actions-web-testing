@@ -1,0 +1,27 @@
+# Scans for committed secrets such as API keys and passwords.
+# Nothing to change when reusing this in another project.
+
+name: Gitleaks
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch: # manual run
+
+permissions:
+  contents: read
+  pull-requests: write # lets it comment on the line with the leak
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, not just the latest commit
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

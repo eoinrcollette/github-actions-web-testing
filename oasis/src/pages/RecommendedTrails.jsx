@@ -114,7 +114,7 @@ export default function RecommendedTrails() {
             // Remove single quotes and parse as JSON
             const jsonString = trail.activities.replace(/'/g, '"');
             parsedActivities = JSON.parse(jsonString);
-          } catch (e) {
+          } catch {
             parsedActivities = [];
           }
         } else if (Array.isArray(trail.activities)) {
