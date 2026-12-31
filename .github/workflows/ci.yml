@@ -7,8 +7,7 @@
 name: CI
 
 on:
-  push:
-    branches: [main] # CHANGE: your main branch
+  push: # every push, on any branch
   pull_request:
     branches: [main] # CHANGE: your main branch
   workflow_dispatch: # adds a manual "Run workflow" button
