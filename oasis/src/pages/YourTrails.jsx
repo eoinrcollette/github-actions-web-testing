@@ -127,7 +127,7 @@ export default function PlannedTrails() {
         month: "long",
         day: "numeric",
       });
-    } catch (e) {
+    } catch {
       return dateString;
     }
   }

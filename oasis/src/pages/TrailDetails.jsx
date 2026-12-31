@@ -71,7 +71,6 @@ export default function TrailDetails({ trail: rawTrail, onBack }) {
   };
 
   const [showRecommendations, setShowRecommendations] = useState(false);
-  const [weatherLoading, setWeatherLoading] = useState(false);
 
   // User inputs
   const [userInputs, setUserInputs] = useState({
@@ -102,7 +101,6 @@ export default function TrailDetails({ trail: rawTrail, onBack }) {
   }, [trail.state_name, trail.area_name, userInputs.hike_date]);
 
   const fetchWeatherData = () => {
-    setWeatherLoading(true);
     // Mock weather data based on location and date
     setTimeout(() => {
       const mockWeather = generateMockWeather(
@@ -111,7 +109,6 @@ export default function TrailDetails({ trail: rawTrail, onBack }) {
         userInputs.hike_date
       );
       setWeatherInputs(mockWeather);
-      setWeatherLoading(false);
     }, 500);
   };
 
@@ -190,7 +187,6 @@ export default function TrailDetails({ trail: rawTrail, onBack }) {
 
     const hasPaved =
       features.includes("paved") || features.includes("partially-paved");
-    const hasForest = features.includes("forest");
     const hasRiver =
       features.includes("river") || features.includes("waterfall");
     const hasSnow = features.some((f) => ["snow", "ice"].includes(f));
